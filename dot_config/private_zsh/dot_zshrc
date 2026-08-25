@@ -1,0 +1,61 @@
+# Znap - Plugin Manager
+[[ -r "$XDG_DATA_HOME/znap/znap.zsh" ]] ||
+    git clone --depth 1 -- \
+        https://github.com/marlonrichert/zsh-snap.git "$XDG_DATA_HOME/znap"
+source "$XDG_DATA_HOME/znap/znap.zsh"
+
+# History
+HISTFILE="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/history"
+[[ -d "${HISTFILE:h}" ]] || mkdir -p "${HISTFILE:h}"
+HISTSIZE=50000
+SAVEHIST=50000
+
+setopt EXTENDED_HISTORY
+setopt SHARE_HISTORY
+setopt HIST_EXPIRE_DUPS_FIRST
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
+setopt HIST_VERIFY
+
+# Options
+setopt NO_BEEP
+setopt NO_AUTO_CD
+setopt INTERACTIVE_COMMENTS
+
+# Completions
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompcache"
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' menu no
+
+znap source zsh-users/zsh-completions
+znap source Aloxaf/fzf-tab
+
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
+zstyle ':fzf-tab:*' switch-group ',' '.'
+
+autoload -Uz compinit
+compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-$ZSH_VERSION"
+
+# Other configs
+[[ -f "$ZDOTDIR/aliases.zsh" ]] && source "$ZDOTDIR/aliases.zsh"
+[[ -f "$ZDOTDIR/keybindings.zsh" ]] && source "$ZDOTDIR/keybindings.zsh"
+
+# Prompt
+znap eval starship 'starship init zsh --print-full-init'
+znap prompt
+
+# Programs
+znap eval fzf 'fzf --zsh'
+znap eval zoxide 'zoxide init zsh --cmd cd'
+
+if command -v fnm &>/dev/null; then
+  znap eval fnm 'fnm env --shell zsh --use-on-cd'
+fi
+
+# Plugins
+znap source zsh-users/zsh-autosuggestions
+znap source zsh-users/zsh-syntax-highlighting
