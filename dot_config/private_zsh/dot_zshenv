@@ -3,6 +3,7 @@ export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$UID}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 
 # Zsh config directory
 export ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
@@ -17,18 +18,24 @@ export GOPATH="$XDG_DATA_HOME/go"
 export GTK2_RC_FILES="$XDG_CONFIG_HOME/gtk-2.0/gtkrc"
 export NPM_CONFIG_INIT_MODULE="$XDG_CONFIG_HOME/npm/config/npm-init.js"
 export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
-export NPM_CONFIG_TMP="$XDG_RUNTIME_DIR/npm"
+export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
+export NODE_REPL_HISTORY="$XDG_STATE_HOME/node_repl_history"
+export COREPACK_HOME="$XDG_CACHE_HOME/corepack"
 export PYENV_ROOT="$XDG_DATA_HOME/pyenv"
 export WINEPREFIX="$XDG_DATA_HOME/wine"
+
+# Settings
+export FZF_DEFAULT_COMMAND='fd --type f --strip-cwd-prefix --hidden --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
 # Set PATH
 typeset -U path PATH
 path=(
   "$HOME/.local/bin"
   "$CARGO_HOME/bin"
+  "$GOPATH/bin"
   "$HOME/Scripts"
   "$XDG_DATA_HOME/JetBrains/Toolbox/scripts"
-  "$XDG_DATA_HOME/fnm"
   $path
 )
 export PATH

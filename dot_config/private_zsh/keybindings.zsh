@@ -30,7 +30,3 @@ bindkey '^N' history-search-forward
 [[ -n ${key[Down]} ]]             && bindkey "${key[Down]}" down-line-or-history
 [[ -n ${key[PageUp]} ]]           && bindkey "${key[PageUp]}" history-search-backward
 [[ -n ${key[PageDown]} ]]         && bindkey "${key[PageDown]}" history-search-forward
-
-# Completion navigation
-bindkey '^I' expand-or-complete
-[[ -n ${key[Shift-Tab]} ]]        && bindkey "${key[Shift-Tab]}" reverse-menu-complete
