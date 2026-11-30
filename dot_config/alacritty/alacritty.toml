@@ -1,0 +1,22 @@
+[general]
+live_config_reload = false
+import = ["/home/farel/.config/alacritty/themes/edited-kitty.toml"]
+
+[window.dimensions]
+columns = 100
+lines = 25
+
+[font]
+size = 12
+
+[font.normal]
+family = "JetBrainsMonoNL Nerd Font"
+
+[selection]
+save_to_clipboard = false
+
+[cursor.style]
+shape = "Beam"
+
+[cursor.vi_mode_style]
+shape = "Block"
